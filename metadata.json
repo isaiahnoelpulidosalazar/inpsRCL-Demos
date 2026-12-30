@@ -1,0 +1,6 @@
+{
+  "name": "inpsRCL Demos",
+  "description": "A searchable showcase index of sample websites and web applications built with the inpsRCL React and TypeScript component library.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
