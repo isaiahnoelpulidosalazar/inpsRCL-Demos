@@ -2,28 +2,29 @@
   "name": "Vespera Grand",
   "short_name": "Vespera",
   "description": "Demo hotel booking system with real-time room tracking and revenue analytics built with inpsRCL.",
-  "start_url": "/",
+  "start_url": "/apps/inpsrcl-demos/vespera-grand/",
+  "scope": "/apps/inpsrcl-demos/vespera-grand/",
   "display": "standalone",
   "background_color": "#f8fafc",
   "theme_color": "#0f766e",
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "/apps/inpsrcl-demos/vespera-grand/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
     },
     {
-      "src": "/icon-192.png",
+      "src": "/apps/inpsrcl-demos/vespera-grand/icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/apps/inpsrcl-demos/vespera-grand/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "/icon-maskable-512.png",
+      "src": "/apps/inpsrcl-demos/vespera-grand/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

@@ -1,3 +1,8 @@
+import heroHotelLobby from '../assets/images/hero_hotel_lobby_1798646255326.jpg';
+import suiteOceanPavilion from '../assets/images/suite_ocean_pavilion_1798646255379.jpg';
+import suiteGardenVilla from '../assets/images/suite_garden_villa_1798646255404.jpg';
+import suiteExecutiveLoft from '../assets/images/suite_executive_loft_1798646255043.jpg';
+import suitePenthouseTerrace from '../assets/images/suite_penthouse_terrace_1798646255390.jpg';
 import {
   AddOnOption,
   BookingChannel,
@@ -10,7 +15,7 @@ import {
   RoomTierId,
 } from '../types/hotel';
 
-export const HERO_IMAGE = '/src/assets/images/hero_hotel_lobby_1798646255326.jpg';
+export const HERO_IMAGE = heroHotelLobby;
 
 export const ROOM_CATEGORIES: RoomCategory[] = [
   {
@@ -19,7 +24,7 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
     tagline: 'Unobstructed horizon glass & travertine bath',
     description:
       'Set along the seafront wing with floor-to-ceiling sliding glass, pale white oak millwork, and a deep soaking terrace built for morning light.',
-    image: '/src/assets/images/suite_ocean_pavilion_1798646255379.jpg',
+    image: suiteOceanPavilion,
     baseRate: 420,
     maxGuests: 2,
     areaSqm: 58,
@@ -43,7 +48,7 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
     tagline: 'Private limestone courtyard & plunge pool',
     description:
       'Tucked inside walled olive courtyards on the lower terrace, each villa merges indoor linen serenity with a heated private plunge pool and sun deck.',
-    image: '/src/assets/images/suite_garden_villa_1798646255404.jpg',
+    image: suiteGardenVilla,
     baseRate: 540,
     maxGuests: 4,
     areaSqm: 84,
@@ -67,7 +72,7 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
     tagline: 'Walnut paneling, writing studio & dusk views',
     description:
       'Designed for extended stays and creative retreats, pairing warm walnut joinery with a cantilevered stone desk and panoramic skyline glazing.',
-    image: '/src/assets/images/suite_executive_loft_1798646255043.jpg',
+    image: suiteExecutiveLoft,
     baseRate: 365,
     maxGuests: 2,
     areaSqm: 52,
@@ -91,7 +96,7 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
     tagline: 'Corner bay panorama & private entertaining deck',
     description:
       'Occupying the fifth-floor crest, our flagship residences feature expansive living lounges, wraparound stone terraces, and twilight coastal vistas.',
-    image: '/src/assets/images/suite_penthouse_terrace_1798646255390.jpg',
+    image: suitePenthouseTerrace,
     baseRate: 890,
     maxGuests: 4,
     areaSqm: 142,
