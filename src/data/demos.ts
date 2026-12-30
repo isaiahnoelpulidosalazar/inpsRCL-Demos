@@ -45,16 +45,12 @@ function site(
  * add entries live, paste bulk lines, and copy the ready-to-commit TypeScript line.
  */
 export const INITIAL_DEMOS: DemoEntry[] = [
-  site('inpsRCL Overview & Docs', 'https://inpsstudio.com/apps/inpsrcl', 'Documentation', 'Official component overview, theming guidance, accessibility notes, and live usage reference from inpsStudio.', ['docs', 'tokens', 'wai-aria'], '2026', { image: previewDesignDocs, source: 'official', id: 'inpsrcl-docs' }),
-  site('inpsRCL on GitHub', 'https://github.com/isaiahnoelpulidosalazar/inpsRCL', 'Developer Tools', 'Monorepo source code, component implementations, test suites, issue tracker, and release history.', ['github', 'open-source', 'typescript'], '2026', { image: previewWorkspaceBoard, source: 'official', id: 'inpsrcl-github' }),
-  site('inpsrcl on npm', 'https://www.npmjs.com/package/inpsrcl', 'Developer Tools', 'Install the zero-runtime-dependency React 18/19 component library with ESM, CJS, CSS, and strict .d.ts exports.', ['npm', 'zero-deps', 'package'], '2026', { motif: 'package', source: 'official', id: 'inpsrcl-npm' }),
-  site('Northstar Metrics Console', 'https://inpsstudio.com/apps/inpsrcl', 'Dashboards', 'Sample analytics workspace demonstrating DataTable sorting, ThemeProvider tokens, Tabs, and responsive Grid layouts.', ['sample', 'datatable', 'analytics'], '2026', { image: previewAnalyticsHub, source: 'sample', id: 'sample-analytics' }),
-  site('Kuro Studio Objects', 'https://inpsstudio.com/apps/inpsrcl', 'E-Commerce', 'Sample storefront catalog highlighting clean Card grids, Drawer filters, FormField validation, and keyboard-first Search.', ['sample', 'catalog', 'cards'], '2026', { image: previewCommerceGrid, source: 'sample', id: 'sample-commerce' }),
-  site('Atelier Monograph Archive', 'https://inpsstudio.com/apps/inpsrcl', 'Portfolio', 'Sample editorial portfolio combining minimal typography primitives, CommandPalette navigation, and modal image previews.', ['sample', 'editorial', 'gallery'], '2026', { image: previewStudioPortfolio, source: 'sample', id: 'sample-portfolio' }),
+  site('inpsRCL Overview', 'https://inpsstudio.com/apps/inpsrcl', 'Documentation', 'Official component overview, theming guidance, accessibility notes, and live usage reference from inpsStudio.', ['docs', 'tokens', 'wai-aria'], '2026', { image: previewDesignDocs, source: 'official', id: 'inpsrcl' }),
+  site('inpsRCL Docs', 'https://inpsstudio.com/apps/inpsrcl-docs', 'Documentation', 'Official documentation for inpsRCL.', ['docs', 'tokens', 'wai-aria'], '2026', { image: previewDesignDocs, source: 'official', id: 'inpsrcl-docs' }),
 ];
 
 export const OFFICIAL_LINKS = {
-  docs: 'https://inpsstudio.com/apps/inpsrcl',
+  docs: 'https://inpsstudio.com/apps/inpsrcl-docs',
   github: 'https://github.com/isaiahnoelpulidosalazar/inpsRCL',
   npm: 'https://www.npmjs.com/package/inpsrcl',
   studio: 'https://inpsstudio.com/',
