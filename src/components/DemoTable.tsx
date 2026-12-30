@@ -1,17 +1,15 @@
-import { DataTable, IconButton, Tooltip, type DataTableColumn } from 'inpsrcl';
-import { ArrowUpRight, Copy, Trash2 } from 'lucide-react';
+import { DataTable, type DataTableColumn } from 'inpsrcl';
+import { ArrowUpRight } from 'lucide-react';
 import { useMemo } from 'react';
 import type { DemoEntry } from '../types/demo';
 import { safeHostname } from '../utils/parseEntries';
 
 interface DemoTableProps {
   demos: DemoEntry[];
-  onCopyLine: (demo: DemoEntry) => void;
-  onDelete: (id: string) => void;
   onTagClick: (tag: string) => void;
 }
 
-export function DemoTable({ demos, onCopyLine, onDelete, onTagClick }: DemoTableProps) {
+export function DemoTable({ demos, onTagClick }: DemoTableProps) {
   const columns = useMemo<DataTableColumn<DemoEntry>[]>(
     () => [
       {
@@ -94,40 +92,8 @@ export function DemoTable({ demos, onCopyLine, onDelete, onTagClick }: DemoTable
           </span>
         ),
       },
-      {
-        id: 'actions',
-        header: 'Actions',
-        align: 'right',
-        width: 100,
-        cell: ({ row }) => (
-          <div className="flex items-center justify-end gap-1">
-            <Tooltip content="Copy single-line config">
-              <IconButton
-                aria-label={`Copy config line for ${row.title}`}
-                variant="ghost"
-                size="xs"
-                onClick={() => onCopyLine(row)}
-              >
-                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-              </IconButton>
-            </Tooltip>
-            {row.source === 'custom' && (
-              <Tooltip content="Remove custom entry">
-                <IconButton
-                  aria-label={`Remove ${row.title}`}
-                  variant="ghost"
-                  size="xs"
-                  onClick={() => onDelete(row.id)}
-                >
-                  <Trash2 className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" aria-hidden="true" />
-                </IconButton>
-              </Tooltip>
-            )}
-          </div>
-        ),
-      },
     ],
-    [onCopyLine, onDelete, onTagClick],
+    [onTagClick],
   );
 
   return (

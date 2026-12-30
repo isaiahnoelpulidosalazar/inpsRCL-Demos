@@ -23,7 +23,7 @@ function MotifArtwork({ demo }: { demo: DemoEntry }) {
             inpsrcl
           </div>
           <div className="inline-flex items-center border border-slate-700 bg-slate-900/90 px-3 py-1.5 font-mono text-xs text-blue-300">
-            $ npm install inpsrcl
+            React + TypeScript UI Library
           </div>
         </div>
         <div className="flex items-center gap-3 text-xs font-mono text-slate-400">

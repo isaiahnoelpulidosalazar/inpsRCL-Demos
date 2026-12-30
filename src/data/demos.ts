@@ -1,8 +1,5 @@
-import previewAnalyticsHub from '../assets/images/preview_analytics_hub_1798629808397.jpg';
-import previewCommerceGrid from '../assets/images/preview_commerce_grid_1798629810803.jpg';
 import previewDesignDocs from '../assets/images/preview_design_docs_1798629810346.jpg';
-import previewStudioPortfolio from '../assets/images/preview_studio_portfolio_1798629809726.jpg';
-import previewWorkspaceBoard from '../assets/images/preview_workspace_board_1798629810269.jpg';
+import previewInpsRclOverview from '../assets/images/preview_inpsrcl_overview_1798632351630.jpg';
 import type { DemoCategory, DemoEntry } from '../types/demo';
 
 /**
@@ -41,17 +38,17 @@ function site(
 
 /**
  * Canonical catalog of websites built with `inpsrcl`.
- * Add any new entry below as a single line, or use the "Add Website" drawer in the app to
- * add entries live, paste bulk lines, and copy the ready-to-commit TypeScript line.
+ * Add new entries below as a single line using `site(...)`.
  */
 export const INITIAL_DEMOS: DemoEntry[] = [
-  site('inpsRCL Overview', 'https://inpsstudio.com/apps/inpsrcl', 'Documentation', 'Official component overview, theming guidance, accessibility notes, and live usage reference from inpsStudio.', ['docs', 'tokens', 'wai-aria'], '2026', { image: previewDesignDocs, source: 'official', id: 'inpsrcl' }),
-  site('inpsRCL Docs', 'https://inpsstudio.com/apps/inpsrcl-docs', 'Documentation', 'Official documentation for inpsRCL.', ['docs', 'tokens', 'wai-aria'], '2026', { image: previewDesignDocs, source: 'official', id: 'inpsrcl-docs' }),
+  site('inpsRCL Overview', 'https://inpsstudio.com/apps/inpsrcl', 'Landing Pages', 'Landing page introducing inpsRCL — its zero-runtime-dependency architecture, accessible primitives, theming tokens, and library highlights.', ['react', 'typescript', 'theming', 'zero-deps'], '2026', { image: previewInpsRclOverview, source: 'official', id: 'inpsrcl-overview' }),
+  site('inpsRCL Docs', 'https://inpsstudio.com/apps/inpsrcl-docs', 'Documentation', 'Complete component reference covering props, keyboard navigation, WAI-ARIA behaviors, hooks, and CSS custom-property theming.', ['docs', 'components', 'wai-aria', 'tokens'], '2026', { image: previewDesignDocs, source: 'official', id: 'inpsrcl-docs' }),
 ];
 
 export const OFFICIAL_LINKS = {
+  overview: 'https://inpsstudio.com/apps/inpsrcl',
   docs: 'https://inpsstudio.com/apps/inpsrcl-docs',
   github: 'https://github.com/isaiahnoelpulidosalazar/inpsRCL',
   npm: 'https://www.npmjs.com/package/inpsrcl',
-  studio: 'https://inpsstudio.com/',
+  studio: 'https://inpsstudio.com',
 } as const;

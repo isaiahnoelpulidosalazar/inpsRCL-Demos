@@ -1,17 +1,15 @@
-import { Card, Heading, IconButton, Text, Tooltip } from 'inpsrcl';
-import { ArrowUpRight, Copy, Trash2 } from 'lucide-react';
+import { Card, Heading, Text } from 'inpsrcl';
+import { ArrowUpRight } from 'lucide-react';
 import type { DemoEntry } from '../types/demo';
 import { safeHostname } from '../utils/parseEntries';
 import { DemoPreview } from './DemoPreview';
 
 interface DemoCardProps {
   demo: DemoEntry;
-  onCopyLine: (demo: DemoEntry) => void;
-  onDelete?: (id: string) => void;
   onTagClick: (tag: string) => void;
 }
 
-export function DemoCard({ demo, onCopyLine, onDelete, onTagClick }: DemoCardProps) {
+export function DemoCard({ demo, onTagClick }: DemoCardProps) {
   const hostname = safeHostname(demo.url);
 
   return (
@@ -94,32 +92,6 @@ export function DemoCard({ demo, onCopyLine, onDelete, onTagClick }: DemoCardPro
             <span>Open site</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
-
-          <div className="flex items-center gap-1">
-            <Tooltip content="Copy single-line config">
-              <IconButton
-                aria-label={`Copy config line for ${demo.title}`}
-                variant="ghost"
-                size="xs"
-                onClick={() => onCopyLine(demo)}
-              >
-                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-              </IconButton>
-            </Tooltip>
-
-            {demo.source === 'custom' && onDelete && (
-              <Tooltip content="Remove custom entry">
-                <IconButton
-                  aria-label={`Remove ${demo.title}`}
-                  variant="ghost"
-                  size="xs"
-                  onClick={() => onDelete(demo.id)}
-                >
-                  <Trash2 className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" aria-hidden="true" />
-                </IconButton>
-              </Tooltip>
-            )}
-          </div>
         </div>
       </div>
     </Card>

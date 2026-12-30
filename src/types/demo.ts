@@ -1,4 +1,5 @@
 export type DemoCategory =
+  | 'Landing Pages'
   | 'Documentation'
   | 'Developer Tools'
   | 'Dashboards'
@@ -8,6 +9,7 @@ export type DemoCategory =
   | 'Templates';
 
 export const DEMO_CATEGORIES: DemoCategory[] = [
+  'Landing Pages',
   'Documentation',
   'Developer Tools',
   'Dashboards',

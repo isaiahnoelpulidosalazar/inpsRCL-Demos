@@ -9,10 +9,8 @@ import {
   Select,
   Text,
   Tooltip,
-  useClipboard,
   useDebounce,
   useTheme,
-  useToast,
   type CommandPaletteItem,
 } from 'inpsrcl';
 import {
@@ -21,7 +19,6 @@ import {
   LayoutGrid,
   List,
   Moon,
-  Plus,
   Search,
   Sun,
   X,
@@ -29,33 +26,12 @@ import {
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DemoCard } from './components/DemoCard';
 import { DemoTable } from './components/DemoTable';
-import { ManageDemosDrawer } from './components/ManageDemosDrawer';
 import { SiteHeader } from './components/SiteHeader';
 import { INITIAL_DEMOS, OFFICIAL_LINKS } from './data/demos';
-import type { DemoEntry, DemoSortOption, DemoViewMode } from './types/demo';
-import { formatAsTsLine, safeHostname } from './utils/parseEntries';
+import type { DemoSortOption, DemoViewMode } from './types/demo';
+import { safeHostname } from './utils/parseEntries';
 
-const CUSTOM_STORAGE_KEY = 'inpsrcl-demos-custom-entries-v1';
 const VIEW_STORAGE_KEY = 'inpsrcl-demos-view-mode-v1';
-
-function loadCustomEntries(): DemoEntry[] {
-  try {
-    const raw = window.localStorage.getItem(CUSTOM_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (item): item is DemoEntry =>
-        typeof item === 'object' &&
-        item !== null &&
-        typeof (item as DemoEntry).id === 'string' &&
-        typeof (item as DemoEntry).title === 'string' &&
-        typeof (item as DemoEntry).url === 'string',
-    );
-  } catch {
-    return [];
-  }
-}
 
 function loadViewMode(): DemoViewMode {
   try {
@@ -68,26 +44,14 @@ function loadViewMode(): DemoViewMode {
 
 export default function App() {
   const { resolvedMode, toggleMode } = useTheme();
-  const { toast } = useToast();
-  const clipboard = useClipboard();
 
-  const [customDemos, setCustomDemos] = useState<DemoEntry[]>(loadCustomEntries);
   const [searchQuery, setSearchQuery] = useState('');
   const debouncedQuery = useDebounce(searchQuery, 120);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState<DemoSortOption>('featured');
   const [viewMode, setViewMode] = useState<DemoViewMode>(loadViewMode);
-  const [drawerOpen, setDrawerOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(customDemos));
-    } catch {
-      // Ignore storage quota or restricted iframe errors.
-    }
-  }, [customDemos]);
 
   useEffect(() => {
     try {
@@ -97,7 +61,7 @@ export default function App() {
     }
   }, [viewMode]);
 
-  const allDemos = useMemo(() => [...customDemos, ...INITIAL_DEMOS], [customDemos]);
+  const allDemos = INITIAL_DEMOS;
 
   const categoryCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -165,38 +129,6 @@ export default function App() {
     setSelectedTag(null);
   }, []);
 
-  const handleAddEntries = useCallback((entries: DemoEntry[]) => {
-    setCustomDemos((prev) => [...entries, ...prev]);
-  }, []);
-
-  const handleDeleteEntry = useCallback(
-    (id: string) => {
-      setCustomDemos((prev) => {
-        const target = prev.find((item) => item.id === id);
-        if (target) {
-          toast.info({
-            title: 'Entry removed',
-            description: `Removed ${target.title} from this browser.`,
-          });
-        }
-        return prev.filter((item) => item.id !== id);
-      });
-    },
-    [toast],
-  );
-
-  const handleCopyLine = useCallback(
-    async (demo: DemoEntry) => {
-      const line = formatAsTsLine(demo);
-      await clipboard.copy(line);
-      toast.success({
-        title: 'Config line copied',
-        description: `Ready to paste into src/data/demos.ts`,
-      });
-    },
-    [clipboard, toast],
-  );
-
   const handleTagClick = useCallback((tag: string) => {
     setSelectedTag((current) => (current === tag ? null : tag));
   }, []);
@@ -210,14 +142,28 @@ export default function App() {
       group: 'Websites',
     }));
 
-    const actionItems: CommandPaletteItem[] = [
+    const linkItems: CommandPaletteItem[] = [
       {
-        id: 'action:add',
-        label: 'Add or paste website entries',
-        description: 'Open the directory manager drawer',
-        shortcut: 'A',
-        group: 'Actions',
+        id: 'link:overview',
+        label: 'inpsRCL Overview',
+        description: safeHostname(OFFICIAL_LINKS.overview),
+        group: 'Links',
       },
+      {
+        id: 'link:docs',
+        label: 'inpsRCL Documentation',
+        description: safeHostname(OFFICIAL_LINKS.docs),
+        group: 'Links',
+      },
+      {
+        id: 'link:studio',
+        label: 'inpsStudio',
+        description: safeHostname(OFFICIAL_LINKS.studio),
+        group: 'Links',
+      },
+    ];
+
+    const actionItems: CommandPaletteItem[] = [
       {
         id: 'action:view-grid',
         label: 'Switch to Grid view',
@@ -235,24 +181,28 @@ export default function App() {
       },
     ];
 
-    return [...siteItems, ...actionItems];
+    return [...siteItems, ...linkItems, ...actionItems];
   }, [allDemos, resolvedMode]);
 
   const handleCommandSelect = useCallback(
     (item: CommandPaletteItem) => {
+      const openExternal = (url: string) => {
+        const anchor = document.createElement('a');
+        anchor.href = url;
+        anchor.target = '_blank';
+        anchor.rel = 'noopener noreferrer';
+        anchor.click();
+      };
+
       if (item.id.startsWith('site:')) {
         const targetId = item.id.slice(5);
         const match = allDemos.find((d) => d.id === targetId);
-        if (match) {
-          const anchor = document.createElement('a');
-          anchor.href = match.url;
-          anchor.target = '_blank';
-          anchor.rel = 'noopener noreferrer';
-          anchor.click();
-        }
+        if (match) openExternal(match.url);
         return;
       }
-      if (item.id === 'action:add') setDrawerOpen(true);
+      if (item.id === 'link:overview') openExternal(OFFICIAL_LINKS.overview);
+      if (item.id === 'link:docs') openExternal(OFFICIAL_LINKS.docs);
+      if (item.id === 'link:studio') openExternal(OFFICIAL_LINKS.studio);
       if (item.id === 'action:view-grid') setViewMode('grid');
       if (item.id === 'action:view-list') setViewMode('list');
       if (item.id === 'action:theme') toggleMode();
@@ -261,16 +211,26 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] text-slate-900 transition-colors duration-200 dark:bg-[#0B0F17] dark:text-slate-100">
-      <SiteHeader onAddClick={() => setDrawerOpen(true)} />
+    <div className="flex min-h-screen flex-col bg-[#F7F8FA] text-slate-900 transition-colors duration-200 dark:bg-[#0B0F17] dark:text-slate-100">
+      <SiteHeader />
 
-      <main id="directory" className="mx-auto max-w-6xl px-4 pb-20 pt-12 sm:px-6 sm:pt-16 lg:px-8">
+      <main
+        id="directory"
+        className="mx-auto w-full max-w-6xl flex-1 px-4 pb-20 pt-12 sm:px-6 sm:pt-16 lg:px-8"
+      >
         {/* Editorial Hero Header */}
         <section className="border-b border-slate-200/80 pb-10 dark:border-slate-800/80">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-blue-700 dark:text-blue-400">
-                <span>inpsRCL</span>
+                <a
+                  href={OFFICIAL_LINKS.overview}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline-offset-4 hover:underline"
+                >
+                  inpsRCL
+                </a>
                 <span aria-hidden="true" className="text-slate-400 dark:text-slate-600">
                   ·
                 </span>
@@ -320,7 +280,7 @@ export default function App() {
               <strong className="font-semibold text-slate-900 dark:text-slate-100">
                 {allDemos.length}
               </strong>{' '}
-              indexed websites
+              indexed {allDemos.length === 1 ? 'website' : 'websites'}
             </span>
             <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">
               ·
@@ -329,19 +289,7 @@ export default function App() {
               <strong className="font-semibold text-slate-900 dark:text-slate-100">
                 {categoryCounts.length - 1}
               </strong>{' '}
-              categories
-            </span>
-            <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">
-              ·
-            </span>
-            <span>
-              Base path <Code variant="plain" className="text-xs">/apps/inpsrcl-demos</Code>
-            </span>
-            <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">
-              ·
-            </span>
-            <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
-              npm install inpsrcl
+              {categoryCounts.length - 1 === 1 ? 'category' : 'categories'}
             </span>
           </div>
         </section>
@@ -502,83 +450,39 @@ export default function App() {
         <section aria-label="Website directory results" className="pt-8">
           {filteredDemos.length === 0 ? (
             <div className="flex flex-col items-center justify-center rounded-xl border border-slate-200 bg-white px-6 py-16 text-center dark:border-slate-800 dark:bg-[#121824]">
-              <Heading level={2} size="lg" className="font-semibold text-slate-900 dark:text-slate-100">
+              <Heading
+                level={2}
+                size="lg"
+                className="font-semibold text-slate-900 dark:text-slate-100"
+              >
                 No websites match those filters
               </Heading>
               <Text size="sm" muted className="mt-2 max-w-md">
-                Try adjusting your search query, choosing another category, or adding a new site to
-                the directory.
+                Try adjusting your search query or choosing another category.
               </Text>
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <div className="mt-6">
                 <Button variant="outline" size="sm" onClick={handleResetFilters}>
                   Clear filters
-                </Button>
-                <Button
-                  variant="primary"
-                  size="sm"
-                  leftIcon={<Plus className="h-4 w-4" aria-hidden="true" />}
-                  onClick={() => setDrawerOpen(true)}
-                >
-                  Add Website
                 </Button>
               </div>
             </div>
           ) : viewMode === 'grid' ? (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div
+              className={`grid grid-cols-1 gap-6 sm:grid-cols-2 ${
+                filteredDemos.length >= 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'
+              }`}
+            >
               {filteredDemos.map((demo) => (
                 <DemoCard
                   key={demo.id}
                   demo={demo}
-                  onCopyLine={handleCopyLine}
-                  onDelete={handleDeleteEntry}
                   onTagClick={handleTagClick}
                 />
               ))}
             </div>
           ) : (
-            <DemoTable
-              demos={filteredDemos}
-              onCopyLine={handleCopyLine}
-              onDelete={handleDeleteEntry}
-              onTagClick={handleTagClick}
-            />
+            <DemoTable demos={filteredDemos} onTagClick={handleTagClick} />
           )}
-        </section>
-
-        {/* Compact One-Line Developer Hint */}
-        <section className="mt-14 border-t border-slate-200/80 pt-8 dark:border-slate-800/80">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
-              <Heading
-                level={2}
-                size="lg"
-                className="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100"
-              >
-                Add a new site in one line
-              </Heading>
-              <Text size="sm" muted className="mt-1">
-                Append a line to <Code variant="subtle">INITIAL_DEMOS</Code> in{' '}
-                <Code variant="subtle">src/data/demos.ts</Code>, or use the manager drawer to add,
-                bulk-import, and copy config lines.
-              </Text>
-            </div>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setDrawerOpen(true)}
-              className="whitespace-nowrap shrink-0 self-start sm:self-center"
-            >
-              Open manager
-            </Button>
-          </div>
-          <div className="mt-4 overflow-x-auto rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#121824]">
-            <Code
-              variant="plain"
-              className="block whitespace-pre text-xs text-slate-700 dark:text-slate-300"
-            >
-              {`site('Project Name', 'https://example.com', 'Dashboards', 'Short summary.', ['react', 'table'], '2026'),`}
-            </Code>
-          </div>
         </section>
       </main>
 
@@ -587,17 +491,33 @@ export default function App() {
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-medium text-slate-800 dark:text-slate-200">inpsRCL Demos</span>
             <span aria-hidden="true">·</span>
-            <span>Built with inpsrcl and deployed at /apps/inpsrcl-demos</span>
+            <span>Built with inpsRCL</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-5">
+            <a
+              href={OFFICIAL_LINKS.studio}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline-offset-4 transition-colors hover:text-slate-900 hover:underline dark:hover:text-slate-100"
+            >
+              inpsStudio
+            </a>
+            <a
+              href={OFFICIAL_LINKS.overview}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline-offset-4 transition-colors hover:text-slate-900 hover:underline dark:hover:text-slate-100"
+            >
+              Overview
+            </a>
             <a
               href={OFFICIAL_LINKS.docs}
               target="_blank"
               rel="noopener noreferrer"
               className="underline-offset-4 transition-colors hover:text-slate-900 hover:underline dark:hover:text-slate-100"
             >
-              inpsStudio
+              Docs
             </a>
             <a
               href={OFFICIAL_LINKS.npm}
@@ -618,15 +538,6 @@ export default function App() {
           </div>
         </div>
       </footer>
-
-      <ManageDemosDrawer
-        open={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
-        allDemos={allDemos}
-        customCount={customDemos.length}
-        onAddEntries={handleAddEntries}
-        onResetCustom={() => setCustomDemos([])}
-      />
 
       <CommandPalette
         open={paletteOpen}
