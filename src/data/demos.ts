@@ -1,5 +1,6 @@
 import previewDesignDocs from '../assets/images/preview_design_docs_1798629810346.jpg';
 import previewInpsRclOverview from '../assets/images/preview_inpsrcl_overview_1798632351630.jpg';
+import previewVesperaGrand from '../assets/images/hero_hotel_lobby_1798646255326.jpg';
 import type { DemoCategory, DemoEntry } from '../types/demo';
 
 /**
@@ -43,6 +44,7 @@ function site(
 export const INITIAL_DEMOS: DemoEntry[] = [
   site('inpsRCL Overview', 'https://inpsstudio.com/apps/inpsrcl', 'Landing Pages', 'Landing page introducing inpsRCL — its zero-runtime-dependency architecture, accessible primitives, theming tokens, and library highlights.', ['react', 'typescript', 'theming', 'zero-deps'], '2026', { image: previewInpsRclOverview, source: 'official', id: 'inpsrcl-overview' }),
   site('inpsRCL Docs', 'https://inpsstudio.com/apps/inpsrcl-docs', 'Documentation', 'Complete component reference covering props, keyboard navigation, WAI-ARIA behaviors, hooks, and CSS custom-property theming.', ['docs', 'components', 'wai-aria', 'tokens'], '2026', { image: previewDesignDocs, source: 'official', id: 'inpsrcl-docs' }),
+  site('Vespera Grand', 'https://inpsstudio.com/apps/inpsrcl-demos/vespera-grand', 'Hospitality', 'Demo hotel booking system with real-time room tracking, live operations feed, reservations ledger, and revenue analytics dashboards built with inpsRCL.', ['booking', 'analytics', 'real-time', 'datatable'], '2026', { image: previewVesperaGrand, source: 'official', id: 'vespera-grand' }),
 ];
 
 export const OFFICIAL_LINKS = {

@@ -6,7 +6,8 @@ export type DemoCategory =
   | 'E-Commerce'
   | 'Portfolio'
   | 'Productivity'
-  | 'Templates';
+  | 'Templates'
+  | 'Hospitality';
 
 export const DEMO_CATEGORIES: DemoCategory[] = [
   'Landing Pages',
@@ -17,6 +18,7 @@ export const DEMO_CATEGORIES: DemoCategory[] = [
   'Portfolio',
   'Productivity',
   'Templates',
+  'Hospitality',
 ];
 
 export interface DemoEntry {

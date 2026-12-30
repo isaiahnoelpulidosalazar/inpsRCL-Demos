@@ -1,0 +1,6 @@
+{
+  "name": "Vespera Grand — Hotel Booking & Operations",
+  "description": "Demo hotel booking system with real-time room tracking, guest reservation management, and revenue analytics powered by inpsRCL.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
