@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/apps/inpsrcl-demos/vespera-grand/',
+    base: '/demos/vespera-grand/',
     plugins: [
       react(),
       tailwindcss(),
