@@ -49,7 +49,7 @@ export const INITIAL_DEMOS: DemoEntry[] = [
   site('Vespera Grand - Hotel Booking & Operations', 'https://isaiahnoelpulidosalazar.github.io/vespera-grand', 'Hospitality', 'Demo hotel booking system with real-time room tracking, live operations feed, reservations ledger, and revenue analytics dashboards built with inpsRCL.', ['booking', 'analytics', 'real-time', 'datatable'], '2026', { image: previewVesperaGrand, source: 'official', id: 'vespera-grand' }),
   site('Brine & Time - A Cinematic Study of Pickles', 'https://isaiahnoelpulidosalazar.github.io/brine-and-time', 'Cinematic', 'A cinematic scroll-choreographed monograph exploring the craft, chemistry, and global lineage of pickles.', ['cinematic'], '2026', { image: previewBrineAndTime, source: 'official', id: 'brine-and-time' }),
   site('Crumb and Fire: one night, one loaf', 'https://isaiahnoelpulidosalazar.github.io/crumb-and-fire', 'Cinematic', 'Follow a sourdough loaf from starter to first slice.', ['cinematic'], '2026', { image: previewCrumbAndFire, source: 'official', id: 'crumb-and-fire' }),
-  site('Meridian Warehouse', 'https://isaiahnoelpulidosalazar.github.io/meridian-warehouse', 'Dashboards', 'Real-time warehouse fulfillment and automation operations demo refreshing every 500ms, built with inpsRCL.', ['dashboards', 'real-time'], '2026', { source: 'official', id: 'meridian-warehouse' }),
+  site('Meridian Warehouse', 'https://isaiahnoelpulidosalazar.github.io/meridian-warehouse', 'Dashboards', 'Real-time warehouse fulfillment and automation operations demo refreshing every 500ms, built with inpsRCL.', ['dashboards', 'real-time'], '2027', { source: 'official', id: 'meridian-warehouse' }),
 ];
 
 export const OFFICIAL_LINKS = {
